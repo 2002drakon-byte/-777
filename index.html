@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Веб-дизайн и Frontend — лекции</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/funnels.css">
+<script src="js/funnels.js" defer></script>
+<link rel="stylesheet" href="css/lesson-labs.css">
+<script src="js/lesson-data.js" defer></script>
+<script src="js/lesson-labs.js" defer></script>
+</head>
+<body>
+<a class="fl-skip" href="#course-content">Перейти к содержанию</a>
+<header class="hero">
+<div class="container">
+<p class="hero__eyebrow">3 курс · Реклама и дизайн</p>
+<h1 class="hero__title">Веб-дизайн и Frontend-разработка</h1>
+<p class="hero__lead">16 лекций — от UX-аналитики и визуальной концепции до вёрстки и запуска цифрового продукта.</p>
+<div class="fl-hero-actions"><a class="fl-link" href="#aida">Исследовать воронку</a><a class="fl-link fl-link--ghost" href="#module-1">Открыть лекции</a></div>
+</div>
+</header>
+<main class="container" id="course-content">
+<nav class="fl-nav" aria-label="Разделы курса"><a href="#module-1">UX и аналитика</a><a href="#module-2">UI-дизайн</a><a href="#module-3">Frontend</a><a href="#module-4">Запуск</a><a class="fl-nav__lab" href="funnel-lab.html">Интерактивный практикум</a></nav>
+<section data-course-progress aria-label="Твой прогресс в курсе"></section>
+<section class="fl-section" id="aida" aria-labelledby="aida-title"><div class="fl-section__head"><div><span class="fl-kicker">01 / Путь к действию</span><h2 id="aida-title">Как сайт превращает интерес в действие</h2><p>Исследуй воронку AIDA: выбери бизнес и нажми на любой этап. Посмотри, какую задачу решает интерфейс.</p></div><span class="fl-badge">Попробуй сам</span></div><div class="fl-tools" data-funnel-widget="aida"><p>AIDA: внимание, интерес, желание и действие. Первый экран объясняет предложение, программа раскрывает пользу, доказательства укрепляют доверие, а форма помогает сделать следующий шаг.</p><noscript><p>Чтобы переключать этапы и менять показатели, включи JavaScript в браузере.</p></noscript></div><div class="fl-path"><a href="funnel-lab.html#simulator"><small>Измени цифры</small><strong>Симулятор конверсии</strong></a><a href="funnel-lab.html#journey"><small>Пойми пользователя</small><strong>Карта пути клиента</strong></a><a href="lectures/lecture-01.html"><small>Разберись в теории</small><strong>Введение в веб-дизайн</strong></a></div></section>
+<section class="module reveal" id="module-1">
+<span class="module__num">Модуль 1</span>
+<h2 class="module__title">Аналитика и UX-проектирование в рекламе</h2>
+<p class="module__desc">4 лекции · от продуктового подхода до UI-анимации</p>
+<div class="cards">
+<a class="card" href="lectures/lecture-01.html"><span class="card__num">01</span><h3 class="card__title">Введение в современный веб-дизайн и продуктовый подход</h3><p class="card__desc">Web как медиа-среда, роль сайта в воронке продаж.</p></a>
+<a class="card" href="lectures/lecture-02.html"><span class="card__num">02</span><h3 class="card__title">Исследования и UX-аналитика</h3><p class="card__desc">Персоны, CJM, анализ конкурентов, информационная архитектура.</p></a>
+<a class="card" href="lectures/lecture-03.html"><span class="card__num">03</span><h3 class="card__title">Прототипирование и логика интерфейсов</h3><p class="card__desc">Вайрфреймы, юзабилити, F/Z-паттерны, доступность.</p></a>
+<a class="card" href="lectures/lecture-04.html"><span class="card__num">04</span><h3 class="card__title">UI-анимация и микровзаимодействия</h3><p class="card__desc">Удержание, онбординг, подсказки, геймификация.</p></a>
+</div>
+</section>
+<section class="module reveal" id="module-2">
+<span class="module__num">Модуль 2</span>
+<h2 class="module__title">UI-дизайн и визуальная концепция</h2>
+<p class="module__desc">4 лекции · сетки, типографика, графика, Figma</p>
+<div class="cards">
+<a class="card" href="lectures/lecture-05.html"><span class="card__num">05</span><h3 class="card__title">Визуальный язык интерфейсов</h3><p class="card__desc">Сетки, композиция, адаптивность, Mobile First, воздух.</p></a>
+<a class="card" href="lectures/lecture-06.html"><span class="card__num">06</span><h3 class="card__title">Типографика и колористика в Web</h3><p class="card__desc">Веб-шрифты, иерархия, контраст, тёмные и светлые темы.</p></a>
+<a class="card" href="lectures/lecture-07.html"><span class="card__num">07</span><h3 class="card__title">Работа с контентом: графика, иконки, UI-киты</h3><p class="card__desc">SVG, WebP, AVIF, системы иконок, дизайн-системы.</p></a>
+<a class="card" href="lectures/lecture-08.html"><span class="card__num">08</span><h3 class="card__title">Современный инструментарий дизайнера</h3><p class="card__desc">Figma, компоненты, Auto Layout, hand-off.</p></a>
+</div>
+</section>
+<section class="module reveal" id="module-3">
+<span class="module__num">Модуль 3</span>
+<h2 class="module__title">Основы Frontend-разработки для дизайнеров</h2>
+<p class="module__desc">5 лекций · HTML, CSS, Flexbox/Grid, адаптив, JS</p>
+<div class="cards">
+<a class="card" href="lectures/lecture-09.html"><span class="card__num">09</span><h3 class="card__title">Анатомия веб-страницы: HTML5</h3><p class="card__desc">Семантика, структура документа, SEO, формы.</p></a>
+<a class="card" href="lectures/lecture-10.html"><span class="card__num">10</span><h3 class="card__title">Стилизация интерфейса: базовый CSS3</h3><p class="card__desc">Селекторы, каскад, Box Model, цвет и типографика.</p></a>
+<a class="card" href="lectures/lecture-11.html"><span class="card__num">11</span><h3 class="card__title">Современная вёрстка: Flexbox и Grid</h3><p class="card__desc">Гибкие раскладки, выравнивание, карточки и навигация.</p></a>
+<a class="card" href="lectures/lecture-12.html"><span class="card__num">12</span><h3 class="card__title">Адаптивная вёрстка и медиа-запросы</h3><p class="card__desc">Брейкпоинты, резиновые раскладки, все экраны.</p></a>
+<a class="card" href="lectures/lecture-13.html"><span class="card__num">13</span><h3 class="card__title">Введение в интерактивность: JavaScript</h3><p class="card__desc">События, клики, Swiper.js, GSAP, анимации.</p></a>
+</div>
+</section>
+<section class="module reveal" id="module-4">
+<span class="module__num">Модуль 4</span>
+<h2 class="module__title">No-Code, оптимизация и запуск</h2>
+<p class="module__desc">3 лекции · сборка, аналитика, защита проекта</p>
+<div class="cards">
+<a class="card" href="lectures/lecture-14.html"><span class="card__num">14</span><h3 class="card__title">Дизайнер как самостоятельный боец: No-Code и CMS</h3><p class="card__desc">Tilda, Webflow, Framer: плюсы и минусы.</p></a>
+<a class="card" href="lectures/lecture-15.html"><span class="card__num">15</span><h3 class="card__title">Оптимизация, веб-аналитика и SEO</h3><p class="card__desc">PageSpeed, Метрика, Analytics, тегирование событий.</p></a>
+<a class="card" href="lectures/lecture-16.html"><span class="card__num">16</span><h3 class="card__title">Защита проектов и тренды</h3><p class="card__desc">Презентация клиенту, AI, Web3, Three.js.</p></a>
+</div>
+</section>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend-разработка · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

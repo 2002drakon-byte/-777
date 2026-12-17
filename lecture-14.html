@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 14 — No-Code и CMS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 4</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 14</p>
+<h1 class="lec-head__title">Дизайнер как самостоятельный боец: No-Code и CMS</h1>
+<ul class="lec-head__tags"><li>Tilda</li><li>Webflow</li><li>Framer</li><li>CMS</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Понять, что такое No-Code и когда он уместен.</li>
+<li>Сравнить Tilda, Webflow и Framer.</li>
+<li>Оценить плюсы и минусы закрытых экосистем.</li>
+<li>Понять, когда No-Code проигрывает кастомной разработке.</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="14" data-path-prefix="../" aria-label="Инфографика и задания к лекции 14"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Что такое No-Code</h3>
+<p>No-Code — это подход к созданию сайтов и приложений через визуальный интерфейс, без написания кода. Дизайнер собирает страницу из блоков, настраивает параметры, публикует. Код генерируется автоматически платформой.</p>
+<p>No-Code не заменяет разработку полностью, но закрывает большой пласт задач: лендинги, промо-страницы, блоги, простые интернет-магазины, портфолио.</p>
+
+<h3>2. Платформы No-Code</h3>
+<p><strong>Tilda</strong> — российская платформа для лендингов и промо-страниц. Сильные стороны: много готовых блоков, быстрый запуск, низкий порог входа, встроенная аналитика. Слабые: ограниченная гибкость, «типовой» внешний вид, зависимость от тарифов.</p>
+<p><strong>Webflow</strong> — ближе к «настоящей» вёрстке. Даёт визуальный контроль над HTML/CSS, генерирует чистый код, поддерживает CMS и сложные анимации. Требует понимания вёрстки. Подходит для долгосрочных проектов и агентств.</p>
+<p><strong>Framer</strong> — силён в анимациях и интерактивных прототипах. Вырос из инструмента для дизайнеров, теперь позволяет публиковать полноценные сайты. Хорош для креативных проектов, портфолио, промо с сильной анимацией.</p>
+
+<h3>3. CMS</h3>
+<p>CMS (Content Management System) — система управления контентом. Позволяет редактировать тексты, добавлять страницы, управлять товарами без программиста. Примеры: WordPress, Tilda (встроенная CMS), Webflow CMS, Strapi (headless).</p>
+<p>CMS нужна, когда контент меняется регулярно: блог, каталог, новости, команда. Без CMS каждая правка — это правка кода.</p>
+
+<h3>4. Плюсы No-Code</h3>
+<ul>
+<li><strong>Скорость.</strong> Лендинг можно собрать за день, а не за неделю.</li>
+<li><strong>Не нужен разработчик.</strong> Дизайнер самостоятельно запускает проект.</li>
+<li><strong>Низкий порог входа.</strong> Не нужно знать HTML/CSS/JS.</li>
+<li><strong>Встроенные функции.</strong> Формы, аналитика, SEO, хостинг — из коробки.</li>
+<li><strong>Итеративность.</strong> Легко менять и тестировать.</li>
+</ul>
+
+<h3>5. Минусы No-Code</h3>
+<ul>
+<li><strong>Ограничения платформы.</strong> Нельзя сделать то, чего нет в конструкторе.</li>
+<li><strong>Зависимость от тарифа.</strong> Многие функции доступны только на платных планах.</li>
+<li><strong>Производительность.</strong> Генерируемый код часто тяжелее ручного.</li>
+<li><strong>Сложность кастомизации.</strong> Нестандартные задачи требуют обходных путей.</li>
+<li><strong>Перенос.</strong> Сайт сложно «увезти» с платформы — контент привязан к экосистеме.</li>
+</ul>
+
+<h3>6. Когда No-Code, а когда кастом</h3>
+<p><strong>No-Code подходит:</strong></p>
+<ul>
+<li>лендинги рекламных кампаний;</li>
+<li>промо-страницы с быстрым запуском;</li>
+<li>портфолио и небольшие сайты;</li>
+<li>MVP для проверки гипотез;</li>
+<li>проекты с ограниченным бюджетом.</li>
+</ul>
+<p><strong>Кастомная разработка нужна:</strong></p>
+<ul>
+<li>уникальные интерфейсы и сложная логика;</li>
+<li>высокие требования к производительности;</li>
+<li>интеграции с внутренними системами;</li>
+<li>долгосрочные продукты с развитием;</li>
+<li>когда важна полная независимость от платформы.</li>
+</ul>
+
+<h3>7. Роль дизайнера в No-Code</h3>
+<p>No-Code делает дизайнера самостоятельнее: он может не только нарисовать, но и запустить. Это меняет профессию: меньше «передал макет — жду разработку», больше «собрал, протестировал, улучшил». Но и ответственности больше: за производительность, SEO, аналитику, доступность.</p>
+
+<h3>8. Практический подход</h3>
+<p>Оптимальная стратегия — комбинировать:</p>
+<ul>
+<li>быстрые промо — на No-Code;</li>
+<li>сложные продукты — на кастоме;</li>
+<li>контент — в CMS;</li>
+<li>аналитику — подключать с первого дня.</li>
+</ul>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Сравни Tilda и Webflow по трём критериям: скорость запуска, гибкость дизайна, стоимость для лендинга. Выбери, что подойдёт для промо-страницы рекламной кампании, и обоснуй.</li>
+<li>Опиши, какую задачу на твоём проекте можно решить No-Code, а какую — только кастомной разработкой.</li>
+<li>Составь список из 3 функций, которые понадобятся заказчику для самостоятельного управления контентом.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>В каком случае No-code проигрывает кастомной разработке?</li>
+<li>Чем Webflow отличается от Tilda по подходу к вёрстке?</li>
+<li>Что такое CMS и зачем она нужна?</li>
+<li>Какие риски у закрытых экосистем?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-13.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-15.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

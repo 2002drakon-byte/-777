@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 6 — Типографика и колористика в Web</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 2</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 06</p>
+<h1 class="lec-head__title">Типографика и колористика в Web</h1>
+<ul class="lec-head__tags"><li>Веб-шрифты</li><li>Иерархия</li><li>Контраст</li><li>Тёмная тема</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Разобраться в выборе и подключении веб-шрифтов.</li>
+<li>Понять экранный антиалиасинг и читаемость.</li>
+<li>Строить иерархию заголовков и текста.</li>
+<li>Применять психологию цвета, контраст и темы.</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="6" data-path-prefix="../" aria-label="Инфографика и задания к лекции 6"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Веб-шрифты и их подключение</h3>
+<p>Шрифт в вебе — не «картинка», а файл, который загружается браузером. Основные форматы: WOFF2 (современный, лёгкий), WOFF, TTF/OTF (устаревающие). Подключение:</p>
+<ul>
+<li><strong>Google Fonts</strong> — быстрый способ: одна ссылка в head, шрифт грузится с серверов Google.</li>
+<li><strong>@font-face</strong> — самостоятельное подключение: файл лежит на своём сервере, полный контроль над загрузкой.</li>
+<li><strong>Системные шрифты</strong> — самые быстрые, но ограниченный выбор.</li>
+</ul>
+<p>Правило: не больше 2–3 шрифтов на проект. Обычно пара: заголовочный (с характером) + текстовый (нейтральный, читаемый).</p>
+
+<h3>2. Классификация шрифтов</h3>
+<ul>
+<li><strong>Serif (с засечками)</strong> — для длинного чтения: книги, статьи, лонгриды. Засечки помогают глазу «цепляться» за строку.</li>
+<li><strong>Sans-serif (без засечек)</strong> — для интерфейсов и экранов. Чистые формы, хорошо читаются в мелком кегле.</li>
+<li><strong>Monospace (моноширинные)</strong> — для кода и таблиц, где важна одинаковая ширина символов.</li>
+<li><strong>Display / акцидентные</strong> — для крупных заголовков и логотипов, не для текста.</li>
+</ul>
+
+<h3>3. Экранный антиалиасинг и читаемость</h3>
+<p>На экране шрифт рендерится пикселями, и от этого зависит читаемость. Ключевые параметры:</p>
+<ul>
+<li><strong>Размер.</strong> Основной текст — 16px и больше. Меньше — усталость глаз.</li>
+<li><strong>Межстрочный интервал (line-height).</strong> 1.4–1.6 для текста, 1.1–1.3 для заголовков.</li>
+<li><strong>Длина строки.</strong> 45–75 символов — комфортно для чтения.</li>
+<li><strong>Контраст.</strong> Тёмный текст на светлом фоне (или наоборот) с достаточным соотношением.</li>
+<li><strong>Толщина.</strong> Слишком тонкие шрифты на экране «плывут», слишком жирные — тяжело читать.</li>
+</ul>
+<p>Свойство -webkit-font-smoothing: antialiased улучшает сглаживание на macOS, но не заменяет продуманную типографику.</p>
+
+<h3>4. Иерархия заголовков</h3>
+<p>Иерархия — это порядок чтения. Пользователь должен сразу понимать, что главное, что второстепенное. Правила:</p>
+<ul>
+<li><strong>Один H1 на страницу.</strong> Это главный заголовок, отражающий суть.</li>
+<li><strong>H2 — разделы, H3 — подразделы.</strong> Не пропускай уровни (H2 → H4) — это ломает структуру для SEO и скринридеров.</li>
+<li><strong>Размер и вес.</strong> Заголовки крупнее и жирнее текста, но не «кричат».</li>
+<li><strong>Контраст.</strong> Заголовок темнее текста, акценты — цветом.</li>
+</ul>
+<p>Иерархия — не только визуальная, но и семантическая: правильные теги помогают поисковикам и доступности.</p>
+
+<h3>5. Психология цвета</h3>
+<p>Цвет вызывает эмоции и ассоциации. Базовые значения (культурно обусловлены):</p>
+<ul>
+<li><strong>Красный</strong> — энергия, срочность, опасность, страсть.</li>
+<li><strong>Оранжевый</strong> — дружелюбие, оптимизм, призыв к действию.</li>
+<li><strong>Жёлтый</strong> — внимание, радость, но быстро утомляет.</li>
+<li><strong>Зелёный</strong> — природа, рост, безопасность, «можно».</li>
+<li><strong>Синий</strong> — доверие, профессионализм, спокойствие.</li>
+<li><strong>Фиолетовый</strong> — креативность, премиальность, инновации.</li>
+<li><strong>Чёрный и белый</strong> — минимализм, контраст, статус.</li>
+</ul>
+<p>В рекламе цвет работает на конверсию: акцентный цвет CTA должен контрастировать с фоном и остальным интерфейсом.</p>
+
+<h3>6. Контраст и доступность</h3>
+<p>Контраст — это разница между цветом текста и фона. Стандарт WCAG:</p>
+<ul>
+<li><strong>4.5:1</strong> — минимум для обычного текста.</li>
+<li><strong>3:1</strong> — для крупного текста (18px+ или 14px+ жирный).</li>
+<li><strong>3:1</strong> — для интерактивных элементов (кнопки, поля).</li>
+</ul>
+<p>Низкий контраст — самая частая ошибка дизайнеров: «красиво» не значит «читаемо». Проверяй контраст онлайн-чекером (WebAIM Contrast Checker).</p>
+
+<h3>7. Тёмная и светлая темы</h3>
+<p>Тёмная тема — не инверсия цветов. Это отдельная цветовая система:</p>
+<ul>
+<li><strong>Фон</strong> — не чистый чёрный (#000), а тёмно-серый (#121212, #1e1b2e) — меньше усталости глаз.</li>
+<li><strong>Текст</strong> — не чистый белый, а светло-серый (#e0e0e0) — меньше «свечения».</li>
+<li><strong>Акценты</strong> — приглушённые, чтобы не «резали» глаз на тёмном фоне.</li>
+<li><strong>Тени</strong> — заменяются на границы или свечение, т.к. тени на тёмном не видны.</li>
+</ul>
+<p>Хорошая практика — проектировать обе темы сразу, а не «перекрашивать» одну в другую.</p>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Открой свой любимый сайт и выпиши: шрифт заголовков, шрифт текста, основной цвет, акцентный цвет.</li>
+<li>Проверь контраст текста к фону онлайн-чекером (WebAIM Contrast Checker).</li>
+<li>Подбери палитру из 5 цветов для своего лендинга: фон, текст, акцент, второй акцент, нейтральный.</li>
+<li>Проверь, что акцентный цвет CTA контрастирует с фоном.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Почему H1 должен быть один?</li>
+<li>Чем тёмная тема отличается от «просто чёрного фона»?</li>
+<li>Какой минимальный контраст нужен для обычного текста?</li>
+<li>Почему нельзя использовать больше 2–3 шрифтов на проект?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-05.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-07.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 11 — Flexbox и CSS Grid</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 3</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 11</p>
+<h1 class="lec-head__title">Современная вёрстка: Flexbox и CSS Grid</h1>
+<ul class="lec-head__tags"><li>Flexbox</li><li>Grid</li><li>Выравнивание</li><li>Раскладки</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Освоить Flexbox и CSS Grid.</li>
+<li>Научиться выравнивать элементы по осям.</li>
+<li>Собрать карточки товаров и навигационную панель без хаков.</li>
+<li>Понять, когда какой инструмент выбирать.</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="11" data-path-prefix="../" aria-label="Инфографика и задания к лекции 11"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Зачем нужны Flexbox и Grid</h3>
+<p>До Flexbox и Grid раскладки делали через float, position и таблицы — это было хрупко и требовало хаков. Flexbox (2012) и Grid (2017) — современные инструменты, которые решают задачи раскладки напрямую.</p>
+<ul>
+<li><strong>Flexbox</strong> — одномерная раскладка: элементы выстраиваются в строку или колонку.</li>
+<li><strong>Grid</strong> — двумерная раскладка: строки и колонки одновременно.</li>
+</ul>
+
+<h3>2. Flexbox: основы</h3>
+<p>Flexbox включается на контейнере: display: flex. Свойства контейнера:</p>
+<ul>
+<li><strong>flex-direction:</strong> row (по умолчанию), column, row-reverse, column-reverse — направление главной оси.</li>
+<li><strong>justify-content:</strong> выравнивание по главной оси (flex-start, center, space-between, space-around, space-evenly).</li>
+<li><strong>align-items:</strong> выравнивание по поперечной оси (flex-start, center, stretch, baseline).</li>
+<li><strong>flex-wrap:</strong> перенос элементов (nowrap, wrap).</li>
+<li><strong>gap:</strong> расстояние между элементами (заменяет margin-хаки).</li>
+</ul>
+<p>Свойства элементов:</p>
+<ul>
+<li><strong>flex-grow</strong> — насколько элемент растягивается.</li>
+<li><strong>flex-shrink</strong> — насколько сжимается.</li>
+<li><strong>flex-basis</strong> — базовый размер.</li>
+<li><strong>Сокращение:</strong> flex: 1 1 auto или flex: 1.</li>
+</ul>
+
+<h3>3. Grid: основы</h3>
+<p>Grid включается на контейнере: display: grid. Свойства контейнера:</p>
+<ul>
+<li><strong>grid-template-columns:</strong> задаёт колонки. repeat(3, 1fr) — три равные колонки.</li>
+<li><strong>grid-template-rows:</strong> задаёт строки.</li>
+<li><strong>gap (row-gap, column-gap):</strong> расстояние между ячейками.</li>
+<li><strong>grid-template-areas:</strong> именованные области для сложных раскладок.</li>
+</ul>
+<p>Свойства элементов:</p>
+<ul>
+<li><strong>grid-column:</strong> span 2 — элемент занимает 2 колонки.</li>
+<li><strong>grid-row:</strong> аналогично для строк.</li>
+<li><strong>grid-area:</strong> размещение по именованной области.</li>
+</ul>
+
+<h3>4. Единица fr</h3>
+<p>fr (fraction) — доля свободного пространства. grid-template-columns: 1fr 2fr 1fr — три колонки, где средняя в два раза шире боковых. Это удобнее процентов: fr автоматически учитывает gap и не ломается при изменении количества колонок.</p>
+
+<h3>5. Автоматическая сетка</h3>
+<p>Мощный приём для карточек:</p>
+<ul>
+<li>grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));</li>
+</ul>
+<p>Это значит: колонки создаются автоматически, каждая минимум 260px, максимум — 1fr. На широком экране будет 4 колонки, на узком — 1. Без медиа-запросов.</p>
+
+<h3>6. Выравнивание</h3>
+<ul>
+<li><strong>Flexbox:</strong> justify-content (главная ось), align-items (поперечная), align-self (для отдельного элемента).</li>
+<li><strong>Grid:</strong> justify-items, align-items, justify-content, align-content, place-items (сокращение).</li>
+</ul>
+
+<h3>7. Когда Flexbox, а когда Grid</h3>
+<ul>
+<li><strong>Flexbox</strong> — когда элементы выстраиваются в одном направлении: навигация, кнопки в ряд, карточка (столбиком), футер.</li>
+<li><strong>Grid</strong> — когда нужна сетка из строк и колонок: галерея, каталог карточек, сложная раскладка страницы.</li>
+<li><strong>Комбинация</strong> — часто оба: Grid для общей сетки, Flexbox для содержимого ячеек.</li>
+</ul>
+
+<h3>8. Практические примеры</h3>
+<ul>
+<li><strong>Карточки товаров:</strong> Grid с auto-fill и minmax — адаптивная сетка без медиа-запросов.</li>
+<li><strong>Навигационная панель:</strong> Flexbox с justify-content: space-between — логотип слева, меню справа.</li>
+<li><strong>Центрирование:</strong> display: flex; justify-content: center; align-items: center — самый простой способ центрировать элемент.</li>
+</ul>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Сверстай сетку карточек товаров: на десктопе 3 колонки, на мобильном 1. Используй grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) и gap: 20px.</li>
+<li>Сверстай навигационную панель: логотип слева, меню справа. Используй Flexbox и justify-content: space-between.</li>
+<li>Центрируй блок по горизонтали и вертикали через Flexbox.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Когда выбрать Grid, а когда Flexbox?</li>
+<li>Что делает 1fr в grid-template-columns?</li>
+<li>Чем auto-fill отличается от auto-fit?</li>
+<li>Как центрировать элемент через Flexbox?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-10.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-12.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 8 — Инструментарий дизайнера: Figma</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 2</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 08</p>
+<h1 class="lec-head__title">Современный инструментарий дизайнера (Figma)</h1>
+<ul class="lec-head__tags"><li>Компоненты</li><li>Variants</li><li>Auto Layout</li><li>Hand-off</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Освоить компоненты и варианты в Figma.</li>
+<li>Собирать макеты на Auto Layout.</li>
+<li>Проектировать кликабельные high-fidelity прототипы.</li>
+<li>Готовить макет к передаче в разработку (hand-off).</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="8" data-path-prefix="../" aria-label="Инфографика и задания к лекции 8"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Figma как инструмент</h3>
+<p>Figma — облачный редактор интерфейсов, ставший стандартом в веб-дизайне. Ключевые преимущества: работа в браузере, совместное редактирование в реальном времени, компоненты, Auto Layout, прототипирование, Dev Mode для разработчиков. Аналоги: Sketch (macOS), Adobe XD (устаревает), Penpot (open-source).</p>
+
+<h3>2. Компоненты</h3>
+<p>Компонент — это переиспользуемый элемент интерфейса: кнопка, карточка, поле, иконка. Изменяешь главный компонент — обновляются все его копии. Это основа единообразия и скорости работы.</p>
+<ul>
+<li><strong>Main component</strong> — оригинал.</li>
+<li><strong>Instance</strong> — копия, связанная с оригиналом.</li>
+<li><strong>Overrides</strong> — локальные изменения в копии (текст, цвет), не затрагивающие оригинал.</li>
+</ul>
+
+<h3>3. Variants</h3>
+<p>Variants — это состояния одного компонента, объединённые в одну группу: Primary / Secondary, Default / Hover / Disabled, Small / Medium / Large. Вместо десяти отдельных кнопок — один компонент с вариантами. Это упрощает поддержку и передачу в разработку.</p>
+
+<h3>4. Auto Layout</h3>
+<p>Auto Layout — аналог Flexbox в Figma. Он задаёт правила расположения элементов внутри фрейма:</p>
+<ul>
+<li><strong>Направление:</strong> вертикальное или горизонтальное.</li>
+<li><strong>Отступы:</strong> padding внутри, gap между элементами.</li>
+<li><strong>Поведение при изменении размера:</strong> Fill (тянется), Hug (обнимает контент), Fixed (фиксированный).</li>
+<li><strong>Выравнивание:</strong> по главной и поперечной оси.</li>
+</ul>
+<p>Auto Layout делает макет «живым»: при изменении текста кнопка растягивается, карточки перестраиваются. Дизайнер, знающий Auto Layout, отдаёт разработчику готовую спецификацию, а не «картинку».</p>
+
+<h3>5. Прототипирование</h3>
+<p>Figma позволяет собирать кликабельные прототипы: связывать экраны, добавлять переходы, анимации, оверлеи. High-fidelity прототип позволяет:</p>
+<ul>
+<li>проверить сценарий до разработки;</li>
+<li>показать клиенту «живой» продукт;</li>
+<li>протестировать с пользователями;</li>
+<li>передать разработчику логику переходов.</li>
+</ul>
+
+<h3>6. Hand-off</h3>
+<p>Hand-off — передача макета в разработку. Хороший hand-off отвечает на все вопросы разработчика:</p>
+<ul>
+<li><strong>Состояния.</strong> Как ведёт себя элемент при наведении, клике, загрузке, ошибке.</li>
+<li><strong>Адаптивность.</strong> Как макет перестраивается на разных экранах.</li>
+<li><strong>Тексты.</strong> Что происходит при длинном тексте, пустом состоянии, ошибке.</li>
+<li><strong>Отступы и размеры.</strong> Точные значения (или токены).</li>
+<li><strong>Анимации.</strong> Длительность, easing, что именно двигается.</li>
+</ul>
+
+<h3>7. Dev Mode</h3>
+<p>Dev Mode в Figma — режим для разработчиков. Он показывает точные отступы, шрифты, цвета, CSS-подсказки, экспорт ассетов. Это сокращает переписку «а какой тут отступ?» и ускоряет сборку.</p>
+
+<h3>8. Что важно для дизайнера в 2025</h3>
+<ul>
+<li>Компоненты и Auto Layout — не «плюс», а база.</li>
+<li>Дизайн-токены (цвета, отступы, шрифты) — в переменных Figma.</li>
+<li>Прототип — не «картинка», а рабочий сценарий.</li>
+<li>Hand-off — не «отдал и забыл», а сопровождение до релиза.</li>
+</ul>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Создай в Figma компонент кнопки с тремя вариантами (Primary, Hover, Disabled) через Variants.</li>
+<li>Собери карточку с Auto Layout: вертикальный стек, gap 12, padding 16, поведение Hug по высоте.</li>
+<li>Собери простой кликабельный прототип из 2 экранов: главная → форма заявки.</li>
+<li>Подготовь hand-off: опиши состояния кнопки и поведение при длинном тексте.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Зачем дизайнеру Auto Layout, если он «всё равно рисует»?</li>
+<li>Что должно быть в макете, чтобы разработчик не задавал вопросов?</li>
+<li>Чем Variants лучше отдельных компонентов для каждого состояния?</li>
+<li>Что такое hand-off и почему он важен?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-07.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-09.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

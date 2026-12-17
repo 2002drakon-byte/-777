@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 12 — Адаптивная вёрстка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 3</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 12</p>
+<h1 class="lec-head__title">Адаптивная вёрстка и медиа-запросы</h1>
+<ul class="lec-head__tags"><li>Media Queries</li><li>Брейкпоинты</li><li>Резиновость</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Освоить медиа-запросы и брейкпоинты.</li>
+<li>Строить резиновые раскладки.</li>
+<li>Проверять лендинг на телефоне, планшете и 4K-мониторе.</li>
+<li>Понять принципы Mobile First на практике.</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="12" data-path-prefix="../" aria-label="Инфографика и задания к лекции 12"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Что такое адаптивная вёрстка</h3>
+<p>Адаптивная вёрстка — это способность страницы подстраиваться под разные размеры экрана и устройства. Один и тот же сайт должен быть удобным на телефоне (320–480px), планшете (768px), ноутбуке (1024–1280px) и 4K-мониторе (1920px+).</p>
+<p>Три подхода:</p>
+<ul>
+<li><strong>Адаптивный (responsive)</strong> — плавно меняется под любую ширину.</li>
+<li><strong>Резиновый (fluid)</strong> — ширина в процентах, тянется вместе с экраном.</li>
+<li><strong>Отзывчивый (adaptive)</strong> — дискретные версии под конкретные устройства.</li>
+</ul>
+<p>Современный стандарт — комбинация резиновости и медиа-запросов.</p>
+
+<h3>2. Медиа-запросы</h3>
+<p>Медиа-запрос применяет стили при определённых условиях:</p>
+<ul>
+<li>@media (max-width: 640px) { ... } — стили для экранов до 640px.</li>
+<li>@media (min-width: 1024px) { ... } — стили для экранов от 1024px.</li>
+<li>@media (orientation: landscape) { ... } — альбомная ориентация.</li>
+<li>@media (prefers-color-scheme: dark) { ... } — тёмная тема.</li>
+<li>@media (prefers-reduced-motion: reduce) { ... } — отключение анимаций.</li>
+</ul>
+
+<h3>3. Mobile First vs Desktop First</h3>
+<p><strong>Mobile First</strong> — базовые стили для мобильного, затем min-width-запросы добавляют изменения для больших экранов. Плюсы:</p>
+<ul>
+<li>большинство трафика — мобильный;</li>
+<li>ограничения дисциплинируют;</li>
+<li>проще расширять, чем сжимать;</li>
+<li>лучше производительность на слабых устройствах.</li>
+</ul>
+<p><strong>Desktop First</strong> — базовые стили для десктопа, затем max-width-запросы для мобильных. Минусы: часто мобильная версия — «урезанный десктоп», а не продуманный дизайн.</p>
+
+<h3>4. Брейкпоинты</h3>
+<p>Брейкпоинт — ширина, на которой меняются стили. Выбираются по контенту, а не по конкретным устройствам. Типичные:</p>
+<ul>
+<li>480px — маленькие телефоны.</li>
+<li>640px — телефоны.</li>
+<li>768px — планшеты.</li>
+<li>1024px — ноутбуки.</li>
+<li>1280px — десктопы.</li>
+<li>1920px — большие мониторы.</li>
+</ul>
+<p>Не нужно делать брейкпоинт под каждый iPhone — устройства меняются, контент остаётся.</p>
+
+<h3>5. Резиновость</h3>
+<p>Резиновость — способность элементов тянуться. Инструменты:</p>
+<ul>
+<li><strong>Проценты:</strong> width: 100%, 50%.</li>
+<li><strong>fr в Grid:</strong> 1fr — доля свободного пространства.</li>
+<li><strong>minmax() в Grid:</strong> minmax(260px, 1fr) — минимум и максимум.</li>
+<li><strong>clamp() для шрифтов:</strong> clamp(1rem, 2.5vw, 2rem) — размер между минимумом и максимумом.</li>
+<li><strong>max-width: 100%</strong> для изображений — не вылезают за контейнер.</li>
+</ul>
+
+<h3>6. Адаптивные изображения</h3>
+<ul>
+<li><strong>max-width: 100%; height: auto;</strong> — базовое правило.</li>
+<li><strong>srcset</strong> — разные версии изображения под разную ширину экрана.</li>
+<li><strong>picture</strong> — разные форматы (WebP/AVIF с fallback).</li>
+<li><strong>loading="lazy"</strong> — отложенная загрузка.</li>
+</ul>
+
+<h3>7. Тестирование адаптива</h3>
+<ul>
+<li><strong>DevTools браузера:</strong> F12 → режим устройства (Ctrl+Shift+M).</li>
+<li><strong>Реальные устройства:</strong> телефон, планшет — обязательно.</li>
+<li><strong>Проверка на 320px:</strong> самый узкий экран — не должно быть горизонтального скролла.</li>
+<li><strong>Проверка на 4K:</strong> контент не должен «расползаться».</li>
+</ul>
+
+<h3>8. Частые ошибки</h3>
+<ul>
+<li>Фиксированные ширины (width: 1200px) — ломаются на мобильных.</li>
+<li>Мелкий шрифт на мобильных (меньше 16px).</li>
+<li>Кнопки слишком близко друг к другу (меньше 44×44px — сложно нажать).</li>
+<li>Горизонтальный скролл из-за вылезающих элементов.</li>
+<li>Игнорирование landscape-ориентации.</li>
+</ul>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Возьми свёрстанную карточку из лекции 11 и добавь медиа-запрос: на ширине до 640px карточки становятся в одну колонку, padding уменьшается, шрифт заголовка — меньше.</li>
+<li>Проверь страницу в DevTools на ширинах 320, 768, 1024, 1920px.</li>
+<li>Найди и исправь горизонтальный скролл (если есть).</li>
+<li>Добавь prefers-reduced-motion для отключения анимаций.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Чем max-width-запрос отличается от min-width?</li>
+<li>Почему брейкпоинты привязаны к контенту, а не к «iPhone»?</li>
+<li>Что такое резиновость и какие инструменты её обеспечивают?</li>
+<li>Какие частые ошибки адаптива ты знаешь?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-11.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-13.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

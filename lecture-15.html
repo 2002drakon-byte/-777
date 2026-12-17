@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 15 — Оптимизация, аналитика, SEO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 4</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 15</p>
+<h1 class="lec-head__title">Оптимизация, веб-аналитика и SEO</h1>
+<ul class="lec-head__tags"><li>PageSpeed</li><li>Метрика</li><li>Analytics</li><li>Тегирование</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#simulator">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Понять метрики скорости и способы оптимизации.</li>
+<li>Освоить SEO-минимум для рекламного сайта.</li>
+<li>Научиться подключать аналитику и тегировать события.</li>
+<li>Понять, как аналитика связана с дизайном.</li>
+</ul>
+</section>
+<section class="fl-section" id="simulator" aria-labelledby="simulator-title"><div class="fl-section__head"><div><span class="fl-kicker">02 / Лаборатория конверсии</span><h2 id="simulator-title">Что изменится, если улучшить один шаг?</h2><p>Двигай ползунки и следи за результатом. Найди слабый переход и выполни мини-задачу под графиком.</p></div><span class="fl-badge">Попробуй сам</span></div><div class="fl-tools" data-funnel-widget="simulator"><p>Пример расчёта: 10 000 посетителей × 50% × 20% × 10% = 100 заявок. Общая конверсия — 1%. Проценты переходов считаются от предыдущего этапа.</p><noscript><p>Чтобы переключать этапы и менять показатели, включи JavaScript в браузере.</p></noscript></div></section>
+<div class="fl-return"><a href="../funnel-lab.html">Открыть весь практикум</a><a href="../index.html">Вернуться ко всем лекциям</a></div>
+<section class="ll" id="lesson-lab" data-lesson-lab="15" data-path-prefix="../" aria-label="Инфографика и задания к лекции 15"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Зачем оптимизировать сайт</h3>
+<p>Скорость загрузки — не «техническая деталь», а часть дизайна. Медленный сайт:</p>
+<ul>
+<li>теряет пользователей (каждая секунда задержки — до 7% потерь конверсии);</li>
+<li>хуже ранжируется в поиске;</li>
+<li>дороже обходится в рекламе (выше цена клика);</li>
+<li>раздражает и формирует негативное впечатление о бренде.</li>
+</ul>
+<p>Оптимизация — это не «сжатие картинок», а системная работа: скорость, доступность, SEO, аналитика.</p>
+
+<h3>2. Метрики скорости: Core Web Vitals</h3>
+<p>Google использует три ключевые метрики:</p>
+<ul>
+<li><strong>LCP (Largest Contentful Paint)</strong> — когда загрузился главный контент. Цель: &lt; 2.5 секунды.</li>
+<li><strong>CLS (Cumulative Layout Shift)</strong> — сдвиги layout при загрузке. Цель: &lt; 0.1. Причина — изображения без размеров, шрифты без fallback, реклама.</li>
+<li><strong>INP (Interaction to Next Paint)</strong> — отзывчивость на действия. Цель: &lt; 200 мс.</li>
+</ul>
+<p>Инструменты: PageSpeed Insights, Lighthouse, WebPageTest.</p>
+
+<h3>3. Способы оптимизации</h3>
+<ul>
+<li><strong>Сжатие изображений.</strong> WebP/AVIF вместо JPEG/PNG, lazy loading, правильные размеры.</li>
+<li><strong>Минификация.</strong> Сжатие CSS, JS, HTML (убираются пробелы и комментарии).</li>
+<li><strong>Кэширование.</strong> Браузерное и серверное.</li>
+<li><strong>CDN.</strong> Раздача статики с ближайших серверов.</li>
+<li><strong>Отложенная загрузка JS.</strong> defer/async, чтобы не блокировать рендер.</li>
+<li><strong>Оптимизация шрифтов.</strong> Подключение только нужных начертаний, font-display: swap.</li>
+<li><strong>Критический CSS.</strong> Стили первого экрана — инлайном.</li>
+</ul>
+
+<h3>4. SEO-минимум</h3>
+<ul>
+<li><strong>HTTPS.</strong> Безопасное соединение — обязательное условие.</li>
+<li><strong>title</strong> — уникальный для каждой страницы, до 60 символов.</li>
+<li><strong>meta description</strong> — описание до 160 символов, влияет на кликабельность в поиске.</li>
+<li><strong>Семантические заголовки</strong> — H1 один, H2/H3 по структуре.</li>
+<li><strong>alt у изображений</strong> — для поиска по картинкам.</li>
+<li><strong>sitemap.xml</strong> — карта сайта для поисковиков.</li>
+<li><strong>robots.txt</strong> — правила индексации.</li>
+<li><strong>ЧПУ (человекопонятные URL)</strong> — /uslugi/seo вместо /page?id=123.</li>
+<li><strong>Внутренняя перелинковка.</strong> Ссылки между страницами сайта.</li>
+</ul>
+
+<h3>5. Веб-аналитика</h3>
+<p>Аналитика показывает, что происходит на сайте: откуда приходят люди, что смотрят, где уходят, что покупают. Без аналитики дизайн — «стрельба вслепую».</p>
+<ul>
+<li><strong>Яндекс.Метрика</strong> — популярна в России. Вебвизор (запись действий), карта скроллинга, тепловые карты, цели.</li>
+<li><strong>Google Analytics 4</strong> — международный стандарт. Событийная модель, аудитории, атрибуция.</li>
+<li><strong>Пиксели соцсетей</strong> — VK, Telegram Ads, Meta — для ретаргетинга.</li>
+</ul>
+
+<h3>6. Тегирование событий</h3>
+<p>По умолчанию аналитика считает визиты и просмотры страниц. Но чтобы понять, что делают пользователи, нужно тегировать события:</p>
+<ul>
+<li><strong>Клики по кнопкам</strong> — CTA, «Купить», «Оставить заявку».</li>
+<li><strong>Отправка форм</strong> — успешная и с ошибкой.</li>
+<li><strong>Глубина скролла</strong> — дочитывают ли до ключевого блока.</li>
+<li><strong>Клики по телефону/почте</strong> — tel:, mailto:.</li>
+<li><strong>Просмотры видео</strong> — старт, 50%, финал.</li>
+<li><strong>Скачивания файлов</strong> — прайс, презентация.</li>
+</ul>
+
+<h3>7. Связь аналитики и дизайна</h3>
+<p>Аналитика отвечает на вопросы дизайнера:</p>
+<ul>
+<li>Какие блоки читают, а какие пропускают?</li>
+<li>Где пользователи уходят и почему?</li>
+<li>Работает ли CTA?</li>
+<li>Как ведёт себя мобильная версия?</li>
+</ul>
+<p>Дизайн без аналитики — это гипотезы. С аналитикой — это управляемый процесс улучшения.</p>
+
+<h3>8. Подготовка к запуску</h3>
+<ul>
+<li><strong>Проверить скорость</strong> — PageSpeed Insights, Lighthouse.</li>
+<li><strong>Проверить SEO</strong> — title, description, заголовки, alt.</li>
+<li><strong>Подключить аналитику</strong> — Метрика, Analytics, пиксели.</li>
+<li><strong>Настроить цели и события</strong> — чтобы видеть конверсии.</li>
+<li><strong>Проверить формы</strong> — работают ли, приходят ли заявки.</li>
+<li><strong>Проверить адаптив</strong> — на реальных устройствах.</li>
+<li><strong>Проверить доступность</strong> — контраст, alt, клавиатура.</li>
+</ul>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Составь список из 5 событий, которые нужно отслеживать на рекламном лендинге (например: клик CTA, отправка формы, скролл до блока с ценой). Для каждого укажи, что это событие покажет маркетологу.</li>
+<li>Проверь свой сайт в PageSpeed Insights и запиши значения LCP, CLS, INP.</li>
+<li>Составь SEO-чеклист для лендинга: title, description, H1, alt, sitemap, robots.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Что такое LCP и почему он важен для рекламы?</li>
+<li>Зачем тегировать события, если аналитика и так считает визиты?</li>
+<li>Какие SEO-элементы обязательны для каждой страницы?</li>
+<li>Как аналитика помогает дизайнеру улучшать продукт?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-14.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-16.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

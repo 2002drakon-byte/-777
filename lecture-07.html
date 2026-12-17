@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 7 — Графика, иконки, UI-киты</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 2</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 07</p>
+<h1 class="lec-head__title">Работа с контентом: графика, иконографика, UI-киты</h1>
+<ul class="lec-head__tags"><li>SVG</li><li>WebP/AVIF</li><li>Иконки</li><li>Дизайн-система</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Выбирать форматы графики под задачу.</li>
+<li>Собирать единый набор иконок.</li>
+<li>Понимать разницу между UI-kit и дизайн-системой.</li>
+<li>Освоить подготовку графики для веба.</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="7" data-path-prefix="../" aria-label="Инфографика и задания к лекции 7"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Форматы графики для веба</h3>
+<p>Веб-графика делится на два типа: <strong>растровая</strong> (пиксели, фото) и <strong>векторная</strong> (математические фигуры, иконки, логотипы). Формат выбирается под задачу:</p>
+<ul>
+<li><strong>SVG</strong> — векторный формат для иконок, логотипов, схем. Масштабируется без потерь, лёгкий, можно стилизовать через CSS.</li>
+<li><strong>WebP</strong> — современный растровый формат для фото. Меньше вес, чем JPEG, поддерживает прозрачность.</li>
+<li><strong>AVIF</strong> — новейший формат, ещё меньше вес, но не все браузеры поддерживают.</li>
+<li><strong>JPEG</strong> — для фото, где не нужна прозрачность.</li>
+<li><strong>PNG</strong> — для изображений с прозрачностью, но тяжёлый.</li>
+</ul>
+<p>Правило: иконки и логотипы — SVG, фото — WebP с fallback на JPEG. Всегда сжимай графику перед загрузкой.</p>
+
+<h3>2. Подготовка растровой графики</h3>
+<ul>
+<li><strong>Разрешение.</strong> Готовь изображения под реальный размер отображения (и под retina-экраны ×2).</li>
+<li><strong>Сжатие.</strong> Используй инструменты (Squoosh, TinyPNG) для уменьшения веса без видимой потери качества.</li>
+<li><strong>Lazy loading.</strong> Загружай изображения по мере прокрутки (loading="lazy") — это ускоряет первую загрузку.</li>
+<li><strong>Alt-текст.</strong> У каждого изображения должен быть alt — для доступности и SEO.</li>
+</ul>
+
+<h3>3. Иконографика</h3>
+<p>Иконки — это визуальный язык интерфейса. Правила единого набора:</p>
+<ul>
+<li><strong>Один стиль.</strong> Не смешивай линейные и заливные иконки в одном интерфейсе.</li>
+<li><strong>Единая толщина линии</strong> и скругления.</li>
+<li><strong>Единый размер</strong> (обычно 16, 20, 24, 32px).</li>
+<li><strong>Понятность.</strong> Иконка должна считываться без подписи (или с подписью, если неоднозначна).</li>
+<li><strong>Доступность.</strong> Декоративные иконки — aria-hidden, смысловые — с подписью.</li>
+</ul>
+<p>Хорошие источники: Lucide, Feather Icons, Heroicons, Material Icons. Но лучше собрать свой набор под стиль проекта.</p>
+
+<h3>4. UI-kit</h3>
+<p>UI-kit — это библиотека переиспользуемых компонентов: кнопки, поля ввода, карточки, теги, чекбоксы. Каждый компонент имеет состояния (default, hover, active, disabled, focus, error). UI-kit нужен, чтобы:</p>
+<ul>
+<li>не рисовать одно и то же заново;</li>
+<li>обеспечить единообразие интерфейса;</li>
+<li>ускорить сборку новых экранов;</li>
+<li>упростить передачу в разработку.</li>
+</ul>
+
+<h3>5. Дизайн-система</h3>
+<p>Дизайн-система — это UI-kit + правила + токены. Она включает:</p>
+<ul>
+<li><strong>Токены.</strong> Цвета, отступы, шрифты, радиусы, тени — в виде переменных.</li>
+<li><strong>Компоненты.</strong> Кнопки, поля, карточки с состояниями.</li>
+<li><strong>Правила.</strong> Когда и как использовать компоненты, что можно, что нельзя.</li>
+<li><strong>Документация.</strong> Описание для дизайнеров и разработчиков.</li>
+</ul>
+<p>Примеры зрелых дизайн-систем: Material Design (Google), Human Interface Guidelines (Apple), Carbon (IBM), Polaris (Shopify).</p>
+
+<h3>6. От UI-kit к дизайн-системе</h3>
+<p>Разница в масштабе:</p>
+<ul>
+<li><strong>UI-kit</strong> — набор компонентов для одного проекта.</li>
+<li><strong>Дизайн-система</strong> — система, которая живёт дольше одного проекта и используется командой.</li>
+</ul>
+<p>Чем раньше собран UI-kit, тем быстрее собираются новые экраны и меньше расхождений между страницами.</p>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Собери мини-UI-kit из 5 элементов: кнопка (3 состояния), поле ввода, карточка, тег, чекбокс. Задай единые радиусы, отступы и шрифт.</li>
+<li>Подбери 6 иконок в едином стиле для лендинга кофейни.</li>
+<li>Подготовь одно фото: сожми в WebP, проверь вес до и после.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Почему SVG предпочтительнее PNG для иконок?</li>
+<li>Чем UI-kit отличается от дизайн-системы?</li>
+<li>Какие форматы графики использовать для фото и почему?</li>
+<li>Зачем нужны состояния компонентов в UI-kit?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-06.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-08.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

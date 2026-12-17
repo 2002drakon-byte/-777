@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 13 — Введение в JavaScript</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 3</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 13</p>
+<h1 class="lec-head__title">Введение в интерактивность: JavaScript и анимации</h1>
+<ul class="lec-head__tags"><li>События</li><li>Swiper.js</li><li>GSAP</li><li>Анимации</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Понять базовые понятия JS: события, клики, ховеры.</li>
+<li>Научиться подключать готовые библиотеки.</li>
+<li>Собрать слайдер, табы или модальное окно на практике.</li>
+<li>Понять, когда JS нужен, а когда можно обойтись CSS.</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="13" data-path-prefix="../" aria-label="Инфографика и задания к лекции 13"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Что такое JavaScript</h3>
+<p>JavaScript — язык программирования, который делает страницу интерактивной. HTML — структура, CSS — оформление, JS — поведение. JS реагирует на действия пользователя (клики, скролл, ввод), меняет содержимое страницы, отправляет данные на сервер, запускает анимации.</p>
+<p>JS работает в браузере (frontend) и на сервере (Node.js). В веб-дизайне чаще всего используется для интерактивности: слайдеры, табы, модальные окна, формы, анимации.</p>
+
+<h3>2. DOM</h3>
+<p>DOM (Document Object Model) — это дерево HTML-элементов, с которым работает JS. Браузер превращает HTML в объекты, и JS может их находить, изменять, добавлять, удалять.</p>
+<ul>
+<li><strong>document.querySelector('.card')</strong> — найти первый элемент по селектору.</li>
+<li><strong>document.querySelectorAll('.card')</strong> — найти все элементы.</li>
+<li><strong>element.textContent</strong> — текст элемента.</li>
+<li><strong>element.classList.add('active')</strong> — добавить класс.</li>
+<li><strong>element.style.color = 'red'</strong> — изменить стиль.</li>
+</ul>
+
+<h3>3. События</h3>
+<p>Событие — это действие пользователя или системы: клик, наведение, прокрутка, отправка формы, загрузка страницы. Обработчик события — функция, которая вызывается при событии:</p>
+<ul>
+<li><strong>element.addEventListener('click', function() { ... })</strong> — при клике.</li>
+<li><strong>'mouseover' / 'mouseout'</strong> — наведение/уход курсора.</li>
+<li><strong>'submit'</strong> — отправка формы.</li>
+<li><strong>'scroll'</strong> — прокрутка.</li>
+<li><strong>'DOMContentLoaded'</strong> — страница загружена.</li>
+</ul>
+<p>Правило: не пиши обработчики в HTML (onclick="..."), подключай через addEventListener — так чище и безопаснее.</p>
+
+<h3>4. Базовый пример</h3>
+<p>Типичный скрипт: найти кнопку, повесить обработчик, изменить текст. Это основа любой интерактивности. Понимая этот принцип, можно собрать слайдер, табы, модалку, аккордеон.</p>
+
+<h3>5. Библиотеки</h3>
+<p>Писать всё с нуля не нужно: для типовых задач есть готовые библиотеки.</p>
+<ul>
+<li><strong>Swiper.js</strong> — самый популярный слайдер. Поддерживает свайпы, автопрокрутку, пагинацию, адаптивность.</li>
+<li><strong>GSAP</strong> — мощная библиотека анимаций с таймлайнами, easing, scroll-триггерами. Используется для сложных анимаций.</li>
+<li><strong>ScrollReveal / AOS</strong> — анимации появления при скролле.</li>
+<li><strong>Fancybox / GLightbox</strong> — галереи и лайтбоксы.</li>
+</ul>
+<p>Подключение: &lt;script src="..."&gt;&lt;/script&gt; перед закрывающим &lt;/body&gt; или с defer/async в head.</p>
+
+<h3>6. CSS vs JS: что выбрать</h3>
+<ul>
+<li><strong>CSS</strong> — для простых анимаций (hover, transition, keyframes), для переходов между состояниями. Легче, быстрее, не грузит JS.</li>
+<li><strong>JS</strong> — для интерактивности (клики, скролл, формы), для сложных анимаций с логикой (таймлайны, зависимости от данных).</li>
+<li><strong>Комбинация</strong> — часто лучше: JS управляет состояниями, CSS — анимирует переходы.</li>
+</ul>
+
+<h3>7. Анимации в JS</h3>
+<ul>
+<li><strong>requestAnimationFrame</strong> — нативный способ анимировать без библиотек (плавно, 60 fps).</li>
+<li><strong>GSAP</strong> — таймлайны, easing, scroll-анимации.</li>
+<li><strong>Web Animations API</strong> — нативный API для сложных анимаций.</li>
+<li><strong>IntersectionObserver</strong> — появление элементов при скролле (то, что мы использовали на этом сайте).</li>
+</ul>
+
+<h3>8. Что важно для дизайнера</h3>
+<ul>
+<li>Понимать, что JS может и что не может.</li>
+<li>Уметь подключить готовую библиотеку, а не писать слайдер с нуля.</li>
+<li>Писать понятные обработчики, не смешивать JS и HTML.</li>
+<li>Уважать prefers-reduced-motion.</li>
+<li>Не делать анимаций, которые тормозят.</li>
+</ul>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Добавь на страницу кнопку и скрипт: по клику кнопка меняет текст на «Нажато!» и цвет фона. Используй addEventListener и element.textContent.</li>
+<li>Подключи Swiper.js и собери простой слайдер из 3 слайдов.</li>
+<li>Собери модальное окно: клик по кнопке — открывается, клик по фону — закрывается.</li>
+<li>Добавь prefers-reduced-motion для отключения анимаций.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Что такое DOM и зачем JS к нему обращается?</li>
+<li>Зачем подключать библиотеку, если можно написать слайдер самому?</li>
+<li>Когда лучше CSS-анимация, а когда JS?</li>
+<li>Что такое addEventListener и почему он лучше onclick?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-12.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-14.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

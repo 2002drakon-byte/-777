@@ -1,0 +1,196 @@
+/* ============ 1. ПЕРЕМЕННЫЕ ============ */
+:root {
+  --bg:        #faf7f2;
+  --surface:   #ffffff;
+  --ink:       #1e1b2e;
+  --muted:     #6b6880;
+  --accent:    #ff6b4a;
+  --accent-2:  #5b4bdb;
+  --accent-3:  #16b8a6;
+  --line:      #e8e3da;
+  --grad-hero:   linear-gradient(135deg, #5b4bdb 0%, #7b5cff 45%, #ff6b4a 100%);
+  --grad-accent: linear-gradient(135deg, #ff6b4a, #ff9a6b);
+  --font-head: "Unbounded", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --radius: 24px;
+}
+
+/* ============ 2. БАЗА ============ */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; }
+a { color: inherit; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ============ 3. ШАПКА ГЛАВНОЙ ============ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--grad-hero);
+  color: #fff;
+  padding: 96px 0 80px;
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .55;
+  pointer-events: none;
+}
+.hero::before { width: 340px; height: 340px; background: #ffb37a; top: -120px; right: -80px; }
+.hero::after  { width: 260px; height: 260px; background: #6ad6c8; bottom: -100px; left: 10%; }
+.hero .container { position: relative; z-index: 1; }
+.hero__eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; opacity: .85; margin: 0; }
+.hero__title { font-size: clamp(2rem, 5vw, 3.2rem); margin: .3em 0; }
+.hero__lead { font-size: 1.15rem; max-width: 640px; opacity: .95; margin: 0; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero__eyebrow, .hero__title, .hero__lead { animation: rise .7s ease both; }
+.hero__title { animation-delay: .1s; }
+.hero__lead  { animation-delay: .2s; }
+
+/* ============ 4. МОДУЛИ ============ */
+.module { margin: 64px 0; }
+.module__num {
+  display: inline-block;
+  background: var(--accent-3);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+.module__title {
+  position: relative;
+  font-size: 1.6rem;
+  margin: .5em 0 .2em;
+  padding-left: 18px;
+}
+.module__title::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 6px; height: 1.1em;
+  border-radius: 999px;
+  background: var(--grad-accent);
+}
+.module__desc { color: var(--muted); margin: 0 0 24px; }
+
+/* ============ 5. КАРТОЧКИ ============ */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 28px rgba(30, 27, 46, .12);
+  border-color: var(--accent);
+}
+.card__num {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: transform .2s ease;
+}
+.card:hover .card__num { transform: translateX(4px); }
+.card__title { font-size: 1.1rem; margin: .3em 0 .5em; }
+.card__desc { color: var(--muted); font-size: .92rem; margin: 0; }
+
+/* ============ 6. СТРАНИЦА ЛЕКЦИИ ============ */
+.lec-head {
+  background: var(--grad-hero);
+  color: #fff;
+  padding: 56px 0 48px;
+}
+.crumbs a { color: #fff; opacity: .85; text-decoration: none; }
+.crumbs a:hover { opacity: 1; }
+.crumbs__sep { opacity: .5; margin: 0 8px; }
+.lec-head__num { text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; opacity: .8; margin: 24px 0 0; }
+.lec-head__title { font-size: clamp(1.8rem, 4vw, 2.8rem); margin: .2em 0; }
+.lec-head__tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.lec-head__tags li { background: rgba(255,255,255,.15); padding: 4px 12px; border-radius: 999px; font-size: .82rem; }
+
+.lec { padding: 48px 24px; }
+.lec section { margin-bottom: 40px; }
+.lec h2 { font-size: 1.4rem; margin-bottom: .6em; }
+.lec h3 { font-size: 1.1rem; margin: 1.4em 0 .4em; color: var(--accent-2); }
+.lec p { margin: .6em 0; }
+.lec ul, .lec ol { padding-left: 1.4em; }
+.lec li { margin: .3em 0; }
+
+/* ============ 7. НАВИГАЦИЯ МЕЖДУ ЛЕКЦИЯМИ ============ */
+.lec-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; }
+.lec-nav__link {
+  display: inline-block;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.lec-nav__link:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(255, 107, 74, .35); }
+.lec-nav__link.is-disabled { background: var(--line); color: var(--muted); pointer-events: none; }
+
+/* ============ 8. ФУТЕР ============ */
+.footer { padding: 32px 0; color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 32px; }
+.footer p { margin: 0; }
+
+/* ============ 9. АНИМАЦИЯ ПОЯВЛЕНИЯ ============ */
+.reveal { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ============ 10. АДАПТИВ ============ */
+@media (max-width: 900px) {
+  .hero { padding: 72px 0 56px; }
+  .module { margin: 48px 0; }
+  .module__title { font-size: 1.35rem; }
+}
+@media (max-width: 640px) {
+  .container { padding: 0 18px; }
+  .hero { padding: 56px 0 48px; }
+  .hero__title { font-size: 1.9rem; }
+  .hero__lead { font-size: 1rem; }
+  .cards { grid-template-columns: 1fr; gap: 14px; }
+  .card { padding: 20px; }
+  .lec { padding: 32px 18px; }
+  .lec-head { padding: 40px 0 32px; }
+  .lec-nav { flex-direction: column; }
+  .lec-nav__link { text-align: center; }
+}
+@media (max-width: 480px) {
+  .lec-head__tags { gap: 6px; }
+  .lec-head__tags li { font-size: .78rem; }
+}
+
+/* ============ 11. ДОСТУПНОСТЬ ============ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero__eyebrow, .hero__title, .hero__lead { animation: none; }
+  .card, .card__num, .lec-nav__link { transition: none; }
+}

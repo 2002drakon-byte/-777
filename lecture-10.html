@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 10 — Базовый CSS3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 3</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 10</p>
+<h1 class="lec-head__title">Стилизация интерфейса: базовый CSS3</h1>
+<ul class="lec-head__tags"><li>Селекторы</li><li>Каскад</li><li>Box Model</li><li>Типографика</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Разобраться в селекторах, каскаде и специфичности.</li>
+<li>Понять блочную модель (Box Model).</li>
+<li>Научиться управлять цветом, фонами и типографикой через CSS.</li>
+<li>Освоить базовые принципы организации стилей.</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="10" data-path-prefix="../" aria-label="Инфографика и задания к лекции 10"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Что такое CSS</h3>
+<p>CSS (Cascading Style Sheets) — язык стилей, который отвечает за внешний вид HTML. HTML задаёт структуру, CSS — оформление: цвета, шрифты, отступы, расположение, анимации. CSS-правило состоит из селектора и блока объявлений: селектор { свойство: значение; }.</p>
+
+<h3>2. Способы подключения CSS</h3>
+<ul>
+<li><strong>Внешний файл</strong> — &lt;link rel="stylesheet" href="style.css"&gt;. Лучший способ: один файл на весь сайт.</li>
+<li><strong>Внутренний</strong> — &lt;style&gt; в head. Для быстрых правок.</li>
+<li><strong>Встроенный</strong> — style="..." на элементе. Не рекомендуется: смешивает структуру и оформление.</li>
+</ul>
+
+<h3>3. Селекторы</h3>
+<p>Селекторы определяют, к каким элементам применяются стили:</p>
+<ul>
+<li><strong>По тегу:</strong> p { ... } — все абзацы.</li>
+<li><strong>По классу:</strong> .card { ... } — элементы с class="card".</li>
+<li><strong>По id:</strong> #header { ... } — элемент с id="header" (один на страницу).</li>
+<li><strong>По атрибуту:</strong> [type="text"] { ... }.</li>
+<li><strong>Комбинированные:</strong> .card .title, .card > .title, .card + .card.</li>
+<li><strong>Псевдоклассы:</strong> :hover, :focus, :first-child.</li>
+<li><strong>Псевдоэлементы:</strong> ::before, ::after.</li>
+</ul>
+<p>Правило: используй классы, а не id, для стилей — их можно переиспользовать.</p>
+
+<h3>4. Каскад и специфичность</h3>
+<p>Каскад — это механизм, по которому браузер решает, какое правило применить, если их несколько. Приоритет:</p>
+<ol>
+<li>Стили с !important (избегай).</li>
+<li>Встроенные стили (style="...").</li>
+<li>Id-селекторы.</li>
+<li>Классы, псевдоклассы, атрибуты.</li>
+<li>Теги и псевдоэлементы.</li>
+</ol>
+<p>Если специфичность равна — побеждает правило, которое написано ниже в файле. Пример: .intro победит p для элемента &lt;p class="intro"&gt;, потому что класс специфичнее тега.</p>
+
+<h3>5. Box Model</h3>
+<p>Каждый элемент в CSS — это прямоугольник, состоящий из слоёв:</p>
+<ul>
+<li><strong>content</strong> — сам контент (текст, картинка).</li>
+<li><strong>padding</strong> — внутренний отступ (от контента до границы).</li>
+<li><strong>border</strong> — граница.</li>
+<li><strong>margin</strong> — внешний отступ (от элемента до соседей).</li>
+</ul>
+<p>По умолчанию width задаёт ширину контента, а padding и border добавляются сверху. Это неудобно. Свойство box-sizing: border-box включает padding и border в width — почти все современные проекты используют его глобально:</p>
+<ul>
+<li>* { box-sizing: border-box; }</li>
+</ul>
+
+<h3>6. Цвета</h3>
+<p>Способы задания цвета:</p>
+<ul>
+<li><strong>HEX:</strong> #ff6b4a (шестнадцатеричный).</li>
+<li><strong>RGB / RGBA:</strong> rgb(255, 107, 74) или rgba(255, 107, 74, 0.5) с прозрачностью.</li>
+<li><strong>HSL / HSLA:</strong> hsl(12, 100%, 65%) — тон, насыщенность, светлота.</li>
+<li><strong>Именованные:</strong> red, blue (ограниченно).</li>
+</ul>
+<p>Для дизайн-систем удобно использовать CSS-переменные: --accent: #ff6b4a; и обращаться к ним через var(--accent).</p>
+
+<h3>7. Фоны</h3>
+<ul>
+<li><strong>background-color</strong> — цвет фона.</li>
+<li><strong>background-image</strong> — изображение (url(...)).</li>
+<li><strong>background-size</strong> — cover, contain, конкретные размеры.</li>
+<li><strong>background-position</strong> — где расположить (center, top, ...).</li>
+<li><strong>background-repeat</strong> — repeat, no-repeat.</li>
+<li><strong>Градиенты</strong> — linear-gradient(135deg, #5b4bdb, #ff6b4a).</li>
+</ul>
+
+<h3>8. Типографика через CSS</h3>
+<ul>
+<li><strong>font-family</strong> — шрифт (с fallback: "Inter", sans-serif).</li>
+<li><strong>font-size</strong> — размер (px, rem, em, clamp()).</li>
+<li><strong>font-weight</strong> — толщина (400, 600, 700).</li>
+<li><strong>line-height</strong> — межстрочный интервал (1.5 — комфортно).</li>
+<li><strong>letter-spacing</strong> — расстояние между буквами.</li>
+<li><strong>text-align</strong> — выравнивание текста.</li>
+<li><strong>text-decoration</strong> — подчёркивание, зачёркивание.</li>
+</ul>
+
+<h3>9. Организация стилей</h3>
+<p>Хорошая практика:</p>
+<ul>
+<li>Один файл стилей на сайт (или несколько по разделам).</li>
+<li>CSS-переменные для цветов, отступов, шрифтов.</li>
+<li>Классы по смыслу (.card__title, .btn--primary), а не по внешнему виду (.red-text).</li>
+<li>Группировка: базовые стили → компоненты → утилиты.</li>
+</ul>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Создай HTML-карточку и стилизуй её: фон, padding 24px, border-radius 12px, тень.</li>
+<li>Установи box-sizing: border-box для всех элементов через *.</li>
+<li>Задай CSS-переменные для основного цвета, акцента и фона. Используй их в стилях.</li>
+<li>Стилизуй кнопку с тремя состояниями: default, :hover, :disabled.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Почему box-sizing: border-box упрощает вёрстку?</li>
+<li>Что победит: p { color: red } или .intro { color: blue } для p class="intro"?</li>
+<li>Из каких слоёв состоит Box Model?</li>
+<li>Зачем использовать CSS-переменные?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-09.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-11.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 9 — Анатомия веб-страницы: HTML5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/funnels.css">
+<script src="../js/funnels.js" defer></script>
+<link rel="stylesheet" href="../css/lesson-labs.css">
+<script src="../js/lesson-data.js" defer></script>
+<script src="../js/lesson-labs.js" defer></script>
+</head>
+<body>
+<header class="lec-head">
+<div class="container">
+<nav class="crumbs"><a href="../index.html">← Все лекции</a><span class="crumbs__sep">/</span><span>Модуль 3</span><span class="crumbs__sep">/</span><a href="../funnel-lab.html">Интерактивный практикум</a></nav>
+<p class="lec-head__num">Лекция 09</p>
+<h1 class="lec-head__title">Анатомия веб-страницы: язык разметки HTML5</h1>
+<ul class="lec-head__tags"><li>Семантика</li><li>SEO</li><li>Ссылки</li><li>Формы</li></ul>
+</div>
+</header>
+<div class="container"><nav class="fl-nav" aria-label="Навигация по лекции"><a href="#lesson-lab">Инфографика и задания</a><a href="#lecture-theory">Теория</a><a href="#lecture-practice">Практика</a><a class="fl-nav__lab" href="../index.html">Карта курса</a></nav></div>
+<main class="container lec">
+<section class="lec__goals reveal">
+<h2>Цели лекции</h2>
+<ul>
+<li>Понять структуру HTML-документа.</li>
+<li>Освоить семантические теги и их влияние на SEO.</li>
+<li>Научиться работать со ссылками, изображениями и формами.</li>
+<li>Понять, как HTML связан с CSS и JavaScript.</li>
+</ul>
+</section>
+<section class="ll" id="lesson-lab" data-lesson-lab="9" data-path-prefix="../" aria-label="Инфографика и задания к лекции 9"><h2>Исследуй тему и проверь решение</h2><p>Интерактивная инфографика и два задания основаны на этой лекции. За каждое верное решение — 10 баллов.</p><noscript><p>Для интерактивного примера включи JavaScript. Весь материал и задания для самостоятельной работы доступны ниже.</p></noscript></section>
+<section class="lec__theory reveal" id="lecture-theory">
+<h2>Теория</h2>
+
+<h3>1. Что такое HTML и зачем он нужен</h3>
+<p>HTML (HyperText Markup Language) — язык разметки, который задаёт структуру и смысл веб-страницы. HTML — это скелет: он говорит браузеру, что здесь заголовок, здесь абзац, здесь картинка, здесь ссылка. CSS отвечает за оформление (цвета, шрифты, расположение), JavaScript — за поведение (клики, анимации, динамика).</p>
+<p>HTML — не язык программирования, а язык разметки: в нём нет логики, вычислений, условий. Он состоит из тегов, которые оборачивают контент и придают ему смысл.</p>
+
+<h3>2. Структура HTML-документа</h3>
+<p>Любая страница начинается с обязательного каркаса:</p>
+<ul>
+<li><strong>&lt;!DOCTYPE html&gt;</strong> — говорит браузеру, что это HTML5.</li>
+<li><strong>&lt;html lang="ru"&gt;</strong> — корневой элемент, lang указывает язык (важно для SEO и доступности).</li>
+<li><strong>&lt;head&gt;</strong> — служебная информация: кодировка, заголовок вкладки, подключение стилей и шрифтов.</li>
+<li><strong>&lt;body&gt;</strong> — видимое содержимое страницы.</li>
+</ul>
+<p>В head обязательно: &lt;meta charset="UTF-8"&gt; (кодировка), &lt;meta name="viewport"&gt; (адаптивность), &lt;title&gt; (заголовок вкладки).</p>
+
+<h3>3. Семантические теги</h3>
+<p>Семантика — это смысл. Семантические теги говорят браузеру, поисковику и скринридеру, что за блок перед ними. Вместо безликих &lt;div&gt; используют:</p>
+<ul>
+<li><strong>&lt;header&gt;</strong> — шапка страницы или раздела.</li>
+<li><strong>&lt;nav&gt;</strong> — навигация (меню, ссылки).</li>
+<li><strong>&lt;main&gt;</strong> — основное содержимое (один на страницу).</li>
+<li><strong>&lt;article&gt;</strong> — самостоятельная единица контента (статья, карточка, пост).</li>
+<li><strong>&lt;section&gt;</strong> — смысловой раздел.</li>
+<li><strong>&lt;aside&gt;</strong> — боковая колонка, дополнительный контент.</li>
+<li><strong>&lt;footer&gt;</strong> — подвал.</li>
+</ul>
+<p>Семантика важна потому, что: поисковики лучше понимают структуру (SEO), скринридеры помогают незрячим пользователям, код становится читаемым для команды.</p>
+
+<h3>4. Заголовки и иерархия</h3>
+<p>Заголовки от &lt;h1&gt; до &lt;h6&gt; задают иерархию контента. Правила:</p>
+<ul>
+<li><strong>Один &lt;h1&gt; на страницу</strong> — главный заголовок.</li>
+<li><strong>&lt;h2&gt; — разделы, &lt;h3&gt; — подразделы.</strong> Не пропускать уровни.</li>
+<li><strong>Заголовки — не для красоты.</strong> Если нужен крупный текст, но не заголовок — используй CSS, а не &lt;h3&gt;.</li>
+</ul>
+<p>Правильная иерархия — основа SEO и доступности: скринридеры используют заголовки для навигации.</p>
+
+<h3>5. Ссылки</h3>
+<p>Ссылки создаются тегом &lt;a&gt; с атрибутом href. Виды ссылок:</p>
+<ul>
+<li><strong>Внешние</strong> — на другой сайт (https://...).</li>
+<li><strong>Внутренние</strong> — на другую страницу сайта (about.html).</li>
+<li><strong>Якорные</strong> — на раздел текущей страницы (#section).</li>
+<li><strong>Специальные</strong> — mailto: (почта), tel: (телефон).</li>
+</ul>
+<p>Для внешних ссылок полезно target="_blank" rel="noopener" — открытие в новой вкладке и безопасность.</p>
+
+<h3>6. Изображения</h3>
+<p>Тег &lt;img&gt; вставляет изображение. Обязательные атрибуты:</p>
+<ul>
+<li><strong>src</strong> — путь к файлу.</li>
+<li><strong>alt</strong> — альтернативный текст. Нужен для доступности (скринридеры), SEO и на случай, если картинка не загрузилась.</li>
+<li><strong>width / height</strong> — размеры (помогают избежать сдвига layout при загрузке).</li>
+</ul>
+<p>Для иконок и логотипов лучше SVG, для фото — WebP. Изображения стоит сжимать и использовать loading="lazy" для отложенной загрузки.</p>
+
+<h3>7. Формы</h3>
+<p>Формы — основной способ сбора данных: заявки, регистрация, обратная связь. Базовая структура:</p>
+<ul>
+<li><strong>&lt;form&gt;</strong> — контейнер формы, с action (куда отправить) и method (GET/POST).</li>
+<li><strong>&lt;input&gt;</strong> — поле ввода (text, email, password, tel, checkbox, radio).</li>
+<li><strong>&lt;textarea&gt;</strong> — многострочное поле.</li>
+<li><strong>&lt;select&gt;</strong> — выпадающий список.</li>
+<li><strong>&lt;label&gt;</strong> — подпись к полю (важно для доступности).</li>
+<li><strong>&lt;button&gt;</strong> — кнопка отправки.</li>
+</ul>
+<p>Правила: у каждого поля — label, type="email" для почты (валидация браузером), required для обязательных полей, placeholder — не замена label.</p>
+
+<h3>8. HTML и SEO</h3>
+<p>Семантический HTML напрямую влияет на SEO:</p>
+<ul>
+<li><strong>Заголовки</strong> помогают поисковикам понять структуру.</li>
+<li><strong>alt у картинок</strong> — индексируется в поиске по картинкам.</li>
+<li><strong>Семантические теги</strong> — дают вес ключевым блокам.</li>
+<li><strong>Чистая структура</strong> — быстрее загружается, что тоже фактор ранжирования.</li>
+</ul>
+</section>
+
+<section class="lec__practice reveal" id="lecture-practice">
+<h2>Практическое задание</h2>
+<ol>
+<li>Сверстай страницу-заготовку лекции: header с заголовком, nav с меню, main с двумя section, footer. Внутри секций — h2, p, ul. Проверь, что h1 один.</li>
+<li>Добавь изображение с обязательным alt.</li>
+<li>Добавь форму: поле email, поле имени, кнопка «Отправить». У каждого поля — label.</li>
+</ol>
+</section>
+
+<section class="lec__check reveal">
+<h2>Проверь себя</h2>
+<ol>
+<li>Чем section отличается от div по смыслу?</li>
+<li>Зачем нужен alt у изображения?</li>
+<li>Почему H1 должен быть один?</li>
+<li>Что такое семантика и как она влияет на SEO?</li>
+</ol>
+</section>
+<nav class="lec-nav">
+<a class="lec-nav__link lec-nav__link--prev" href="lecture-08.html">← Предыдущая</a>
+<a class="lec-nav__link lec-nav__link--next" href="lecture-10.html">Следующая →</a>
+</nav>
+</main>
+<footer class="footer"><div class="container"><p>Учебный курс · Веб-дизайн и Frontend · 2025</p></div></footer>
+<script>
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("is-visible");io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
